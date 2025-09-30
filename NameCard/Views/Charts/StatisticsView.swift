@@ -61,13 +61,21 @@ struct CategoryDistributionChart: View {
             if data.isEmpty {
                 ContentUnavailableView(
                     "No Contacts",
-                    systemImage: "chart.pie",
+                    systemImage: "chart.pie",//圓餅圖
                     description: Text("Add some contacts to see distribution")
                 )
                 .frame(height: 200)
             } else {
+                //數據填進去讓你按照數據去顯示
                 Chart(data) { item in
                     // TODO: Swift Charts
+                    SectorMark(
+                        angle: .value("Count", item.count),
+                        innerRadius: .ratio(0.4),
+                        angularInset: 3.5
+                    )
+                    .foregroundStyle(Color(hex:item.color))
+                    .opacity(0.8)//透明度
                 }
                 .frame(height: 200)
             }
@@ -97,8 +105,22 @@ struct ContactsOverTimeChart: View {
             } else {
                 Chart(data) { item in
                     // TODO: Swift Charts
+                    BarMark(
+                        x: .value("Period", item.period),
+                        y: .value("Count",item.count)
+                    )
+                    .foregroundStyle(.blue.gradient)
                 }
                 .frame(height: 200)
+                .chartYAxis{
+                    AxisMarks(position: .leading)
+                }
+                .chartXAxis{
+                    AxisMarks{ _ in
+                        AxisValueLabel()
+                            .font(.caption)
+                    }
+                }
             }
         }
         .padding()
